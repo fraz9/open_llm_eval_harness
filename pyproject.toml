@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-llm-eval-harness"
+version = "0.1.0"
+description = "Open evaluation harness (tabular + text + security) with unified metrics and CLI."
+authors = [{name="Faraz Ferdosian"}]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "numpy>=1.22",
+  "pandas>=1.5",
+  "scikit-learn>=1.1",
+  "tqdm>=4.64"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "ruff>=0.4.0"]
+
+[project.scripts]
+llm-eval = "llm_eval_harness.cli:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+select = ["E","F","I"]
